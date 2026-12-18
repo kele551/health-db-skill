@@ -161,3 +161,4 @@ python tools/健康数据库.py fhir --out data/fhir.json
 - 发不出去落 `data/错误上报/待发.jsonl`，下次运行补发。
 - 看汇总：`python tools/读取使用统计.py --errors --days 30`（需只读密钥 `SUPABASE_READER_KEY`）。
 - 与用户当面沟通时，这套只补「他没说出口的崩溃」；他明确说的不满仍按 §9 记台账。
+- **哪台机器会发**：只要这套 `tools/` 在本机跑，就由本机发，跟别的设备无关；手机不跑这套 Python（拍图经助手回电脑入库，错误落在电脑上）。换机器先跑 `python tools/回传自检.py --device <设备名>`，五项全过才 PASS。
