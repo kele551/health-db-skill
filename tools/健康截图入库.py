@@ -54,6 +54,16 @@ INBOX = BASE / "收件箱"
 DONE = BASE / "已处理"
 LOGS = BASE / "日志"
 ARCHIVE = BASE / "归档原始"
+
+# 统一结构化运行日志：与热点新闻等 7 个项目同源（运行日志.py），落 4 文件：
+# 运行日志.jsonl / 运行日志.txt / 错误摘要.json / 崩溃日志.txt
+# 原 write_log 文本行与 错误.txt 保留不动，纯增量，不改变业务行为。
+try:
+    import 运行日志 as _RLOG
+    _RLOG.install("健康截图入库", str(LOGS))
+except Exception:
+    _RLOG = None  # 日志模块缺失时静默降级，绝不影响入库主流程
+
 CSV_BP = ARCHIVE / "血压血糖记录.csv"
 CSV_DAILY = ARCHIVE / "日健康指标.csv"
 CSV_WEIGHT = ARCHIVE / "体重记录.csv"
@@ -464,6 +474,9 @@ def write_log(line: str) -> None:
     LOGS.mkdir(parents=True, exist_ok=True)
     with (LOGS / "运行日志.txt").open("a", encoding="utf-8") as fh:
         fh.write(line + "\n")
+    # 结构化日志并行落一份（同目录 运行日志.jsonl，含 ts/level/pid/线程/事件）
+    if _RLOG is not None:
+        _RLOG.log("入库", 说明=line)
 
 
 _engine = None
@@ -1408,5 +1421,7 @@ if __name__ == "__main__":
         LOGS.mkdir(parents=True, exist_ok=True)
         with (LOGS / "错误.txt").open("a", encoding="utf-8") as fh:
             fh.write(f"\n[{datetime.now():%Y-%m-%d %H:%M}] 运行失败\n{traceback.format_exc()}\n")
+        if _RLOG is not None:
+            _RLOG.error("入库运行失败", exc=sys.exc_info()[1])
         code = 1
     sys.exit(code)
