@@ -74,6 +74,7 @@ _CAP_TTL = 24 * 3600     # 旧库降级后 24 小时再探一次 v2 字段
 _lock = threading.Lock()
 _cfg = None
 _cfg_loaded = False
+_cfg_key = None
 _base = ''
 _cache_dir = ''
 _version = ''
@@ -128,11 +129,19 @@ def _valid_url(url):
 
 
 def _load(base, cache_dir):
-    """默认用内置配置（开启）；local.json 可关闭或覆盖。"""
-    global _cfg, _cfg_loaded
-    if _cfg_loaded:
+    """默认用内置配置（开启）；local.json 可关闭或覆盖。
+
+    缓存按 (base, cache_dir) 分键：同一进程里给多个程序装上报时，
+    不能让第一个程序的项目名把后面的都串成同一个。
+    """
+    global _cfg, _cfg_loaded, _cfg_key
+    k = (base or '', cache_dir or '')
+    if _cfg_loaded and _cfg_key == k:
         return _cfg
+    _cfg_key = k
     _cfg_loaded = True
+    _cfg = None
+    proj = _PROJECT
     p = _config_path(base, cache_dir)
     if p:
         try:
@@ -141,13 +150,15 @@ def _load(base, cache_dir):
             if not c.get('启用', True):
                 _cfg = None
                 return None
+            # 项目名独立生效：各程序只写 {"项目名": "..."} 也能在云端分开统计
+            proj = str(c.get('项目名') or c.get('project') or _PROJECT).strip()[:40] or _PROJECT
             url = str(c.get('supabase_url') or '').strip().rstrip('/')
             key = str(c.get('anon_key') or '').strip()
             if url and key and _valid_url(url):
                 _cfg = {
                     'url': url + '/rest/v1/' + str(c.get('表名') or _TABLE).strip(),
                     'key': key,
-                    'project': str(c.get('项目名') or _PROJECT).strip()[:40],
+                    'project': proj,
                 }
                 return _cfg
         except Exception:
@@ -155,7 +166,7 @@ def _load(base, cache_dir):
     _cfg = {
         'url': _BUILTIN_URL + '/rest/v1/' + _TABLE,
         'key': _BUILTIN_KEY,
-        'project': _PROJECT,
+        'project': proj,
     }
     return _cfg
 
@@ -542,6 +553,8 @@ def install(base='', cache_dir='', version='', build_id='', provider='', role='m
         if provider:
             _provider = provider
         _role = role or 'main'
+        _cfg_loaded = False          # 换了 base/cache 让配置重新按新目录读
+        _cfg_key = None
         # 同一数据目录可能有两个进程（如壁纸 GUI + 守护）：队列/预览/状态一律带角色后缀，
         # 否则会互相覆盖、丢错误。开关与能力文件是只读缓存，可共享。
         _QUEUE_NAME = '上报队列-%s.jsonl' % _role
