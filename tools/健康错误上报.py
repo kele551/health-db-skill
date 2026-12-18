@@ -221,3 +221,37 @@ def install(scene=""):
         pass
     _retry_pending(20)
     return True
+
+def _cli():
+    """命令行入口：任何端（尤其手机走的云主机）命令失败时，一条命令就能记下来。
+
+    python 健康错误上报.py --event "云盘db下载失败" --device 手机-云主机
+    python 健康错误上报.py --ping          # 立刻发心跳（忽略 24 小时节流）
+    python 健康错误上报.py --status        # 看开关与安装号
+    """
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--event", default="", help="哪个环节出了什么事（别放姓名/数值/路径）")
+    ap.add_argument("--device", default="", help="设备标签，如 手机-云主机 / 台式机 / 笔记本")
+    ap.add_argument("--ping", action="store_true")
+    ap.add_argument("--status", action="store_true")
+    a = ap.parse_args()
+    if a.status:
+        print("开关：%s | 数据目录：%s" % ("开" if _enabled() else "关", DATA_DIR))
+        return 0
+    if a.ping:
+        import 使用统计 as u
+        ok, msg = u.ping_once(force=True)
+        print(("心跳已发：" if ok else "心跳未发：") + msg)
+        return 0 if ok else 1
+    if not a.event:
+        ap.print_help()
+        return 2
+    ev = (a.device + "|" + a.event) if a.device else a.event
+    ok = 报告(ev)
+    print(("已上报：" if ok else "未上报（关闭/重复/网络不通，已留待发）：") + ev)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(_cli())
