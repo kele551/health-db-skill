@@ -75,20 +75,34 @@ def main():
     say(bool(cfg.get("enabled", True)) and not env_off, "② 开关开",
         "安装号 %s… | 配置 %s%s" % (cfg["install_id"][:8], u.CFG, " | 但环境变量 HEALTH_NO_TELEMETRY 关着" if env_off else ""))
 
-    # 3 端点
-    try:
-        import urllib.error
+    # 3 端点（5xx 多为上游瞬抖：重试一次，仍不过则留给 ④ 真发来裁决）
+    import urllib.error
+
+    def _probe():
         req = urllib.request.Request(API + "?select=project&limit=1",
                                      headers={"apikey": u.API_KEY, "Authorization": "Bearer " + u.API_KEY,
                                               "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=10) as r:
-                code = r.status
+                return r.status
         except urllib.error.HTTPError as he:
-            code = he.code          # 401/403 说明连得上，只是匿名不许读
-        say(code in (200, 206, 401, 403), "③ 端点可达", "HTTP %s" % code)
-    except Exception as ex:
-        say(False, "③ 端点可达", "%s: %s" % (type(ex).__name__, str(ex)[:100]))
+            return he.code          # 401/403 说明连得上，只是匿名不许读
+
+    code, err = None, ""
+    for attempt in (1, 2):
+        try:
+            code = _probe()
+            if code < 500:
+                break
+        except Exception as ex:
+            err = "%s: %s" % (type(ex).__name__, str(ex)[:100])
+        if attempt == 1:
+            time.sleep(2)
+    ep_ok = code is not None and code in (200, 206, 401, 403)
+    if code is None:
+        say(False, "③ 端点可达", err)
+    else:
+        say(ep_ok, "③ 端点可达", "HTTP %s" % code)
 
     # 4 真发 + 回读
     ev = "回传自检:%s" % device
@@ -96,6 +110,10 @@ def main():
     row["report_id"] = uuid.uuid4().hex
     ok, msg = e._post(row)
     say(ok, "④ 真发一条", msg)
+    if ok and not ep_ok and "③ 端点可达" in fails:
+        # 探测挨了 5xx（上游瞬抖），但真发已 201：通道是通的，不算失败
+        fails.remove("③ 端点可达")
+        print("  WARN  ③ 端点探测 HTTP %s（上游瞬抖），但 ④ 真发已 %s，按通道可用处理" % (code, msg))
     if ok:
         key = _reader_key()
         if not key:
