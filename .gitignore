@@ -6,6 +6,9 @@ data/*.db-shm
 data/**/*.html
 demo/日志/
 data/备份/
+data/统计.json
+data/错误上报/
+data/反馈/
 demo/demo.db
 demo/演示看板.html
 demo/演示周报.html

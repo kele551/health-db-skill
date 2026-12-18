@@ -1637,3 +1637,28 @@ if __name__ == "__main__":
         print("用法：健康库.py [tables | columns <表> | add-column <表> <列> <类型> | "
               "add-table <表> <列:类型,...> | init <库路径> <姓名> | "
               "timeline [--db <库路径>] [--points] [--no-daily] [--no-plan]]")
+
+
+# ── 匿名使用统计 + 错误回传（2026-12-18 用户定「匿名上报」；--off 或 HEALTH_NO_TELEMETRY=1 关闭）──
+def _report_hooks():
+    try:
+        import sys as _s
+        for _p in (pathlib.Path(__file__).resolve().parent, ROOT / "tools"):
+            if _p.is_dir() and str(_p) not in _s.path:
+                _s.path.append(str(_p))
+        try:                       # 24 小时一条心跳
+            import 使用统计 as _u
+            _u.ping_on_start()
+        except Exception:
+            pass
+        try:                       # 用出错了自动回传（只发脚本名 + 函数链 + 异常类型）
+            import 健康错误上报 as _e
+            _script = _s.argv[0].rsplit("\\", 1)[-1].rsplit("/", 1)[-1].split(".")[0] if _s.argv else ""
+            _e.install(scene=_script)
+        except Exception:
+            pass
+    except Exception:
+        pass
+
+
+_report_hooks()
