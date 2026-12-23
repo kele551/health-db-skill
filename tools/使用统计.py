@@ -95,6 +95,46 @@ def enabled():
     return bool(load().get("enabled", True))
 
 
+_DEVICE = ""
+
+
+def device_id():
+    """本机匿名指纹，与各程序的上报模块同一算法：机器名 + MachineGuid 加盐取 hash。
+
+    只发 12 位十六进制，不暴露机器名/用户名；同一台机器在任何项目里值相同。
+    """
+    global _DEVICE
+    if _DEVICE:
+        return _DEVICE
+    parts = []
+    try:
+        parts.append(platform.node() or "")
+    except Exception:
+        pass
+    try:
+        if platform.system() == "Windows":
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,
+                                r"SOFTWARE\Microsoft\Cryptography") as k:
+                parts.append(str(winreg.QueryValueEx(k, "MachineGuid")[0]))
+        else:
+            for f in ("/etc/machine-id", "/var/lib/dbus/machine-id"):
+                try:
+                    with open(f, "r", encoding="utf-8", errors="replace") as fh:
+                        v = fh.read().strip()
+                    if v:
+                        parts.append(v)
+                        break
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    import hashlib
+    raw = "bw-err-v1|" + "|".join(p for p in parts if p)
+    _DEVICE = hashlib.sha256(raw.encode("utf-8", "replace")).hexdigest()[:12]
+    return _DEVICE
+
+
 def payload(d=None):
     d = d or load()
     v = version()
@@ -116,6 +156,7 @@ def payload(d=None):
             platform.system(), platform.system().lower()[:12]),
         "arch": (platform.machine() or "").lower()[:16],
         "breadcrumbs": "",
+        "device": device_id(),
     }
 
 

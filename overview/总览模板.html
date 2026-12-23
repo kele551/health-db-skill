@@ -8,29 +8,33 @@
 <meta property="og:type" content="profile">
 <title>健康总览 · 医疗版</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--line:#e4e8ec;--ink:#1c2329;--mute:#6b7480;--soft:#6b7480;
+:root{--bg:#f4f6f8;--card:#fff;--card-soft:#fbfcfd;--line:#e2e7ec;--line-soft:#eef2f5;--ink:#17212b;--mute:#66717e;--soft:#78828e;
  --ok:#2e7d5b;--okbg:#e9f4ee;--high:#b4531f;--highbg:#fbeee7;--low:#2f6ea8;--lowbg:#e9f1f9;
- --na:#6b7480;--na-bg:#eef1f4;--accent:#1f5c50}
+ --na:#6b7480;--na-bg:#eef1f4;--accent:#1f5c50;--radius:14px;
+ --shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px rgba(17,24,39,.045);
+ --shadow-hover:0 2px 4px rgba(17,24,39,.05),0 12px 30px rgba(17,24,39,.08)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-size:.875rem;line-height:1.5;
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:.9rem;line-height:1.55;
  font-family:"Noto Sans SC","Noto Sans CJK SC",Manrope,Geist,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
  -webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 80px}
-h1{font-size:1.5rem;margin:0;font-weight:600;letter-spacing:-.4px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 88px}
+h1{font-size:clamp(1.45rem,2.2vw,1.75rem);margin:0;font-weight:650;letter-spacing:-.03em}
 h1 small{font-size:.75rem;color:var(--mute);font-weight:400;margin-left:12px;letter-spacing:0}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.meta{color:var(--mute);font-size:.75rem;text-align:right;line-height:1.5}
-nav{position:sticky;top:0;z-index:9;display:flex;gap:8px;flex-wrap:wrap;
- padding:12px 0;margin:16px 0 4px;background:var(--bg);
- backdrop-filter:blur(8px)}
-nav a{font-size:.75rem;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;
- border:1px solid var(--line);background:#fff;transition:color .3s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1)}
-nav a:hover{color:var(--ink);border-color:#cfd6dd}
-section{margin-top:24px}
-h2{font-size:1rem;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.meta{color:var(--mute);font-size:.75rem;text-align:right;line-height:1.55}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;flex-wrap:wrap;
+ padding:10px 0;margin:14px 0 0;background:rgba(244,246,248,.92);
+ backdrop-filter:blur(10px);border-bottom:1px solid rgba(226,231,236,.7)}
+nav a{font-size:.8rem;color:#55606c;text-decoration:none;padding:7px 12px;border-radius:999px;
+ border:1px solid transparent;background:rgba(255,255,255,.72);
+ transition:color .2s,background .2s,border-color .2s,box-shadow .2s}
+nav a:hover{color:var(--ink);border-color:#cfd8e0;background:#fff;box-shadow:0 2px 8px rgba(17,24,39,.05)}
+section{margin-top:28px;scroll-margin-top:68px}
+h2{font-size:1.05rem;font-weight:650;margin:0 0 6px;display:flex;align-items:center;gap:8px}
 h2 .n{font-size:.75rem;font-weight:600;color:#fff;background:var(--accent);border-radius:8px;padding:2px 8px}
 h2 .h{font-size:.75rem;color:var(--mute);font-weight:400}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .cols{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}
 @media(max-width:820px){.cols{grid-template-columns:1fr}}
 .pat{padding:16px}
@@ -40,9 +44,15 @@ h2 .h{font-size:.75rem;color:var(--mute);font-weight:400}
 .cond b{font-weight:600}
 .cond .tag{flex:0 0 auto;font-size:.75rem;padding:2px 8px;border-radius:4px;background:var(--na-bg);color:var(--mute)}
 .meds{font-size:.75rem;color:var(--mute);margin-top:12px;line-height:1.5}
-.alert{padding:8px 16px;border-bottom:1px solid #f0f2f5;display:grid;
- grid-template-columns:8px 1fr auto;gap:12px;align-items:start}
+.alert{padding:10px 16px;border-bottom:1px solid var(--line-soft);display:grid;
+ grid-template-columns:8px 1fr auto;gap:12px;align-items:start;transition:background .2s}
 .alert:last-child{border-bottom:0}
+.alert:hover{background:var(--card-soft)}
+.alert-hd{padding:16px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.alert-hd b{font-size:.95rem;font-weight:650}
+.alert-sub{font-size:.75rem;color:var(--mute);margin-top:2px;line-height:1.45}
+.alert-count{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--highbg);color:var(--high);white-space:nowrap}
+.alert-count.ok{background:var(--okbg);color:var(--ok)}
 .dot{width:8px;height:8px;border-radius:50%;margin-top:8px}
 .dot.high{background:var(--high)}.dot.low{background:var(--low)}.dot.ok{background:var(--ok)}.dot.na{background:#c3c9d2}
 .alert .t{font-size:.75rem}
@@ -85,6 +95,17 @@ h2 .h{font-size:.75rem;color:var(--mute);font-weight:400}
 .det td{padding:4px 8px;border-bottom:1px solid #f4f6f8;font-variant-numeric:tabular-nums}
 .det .lv-h{color:var(--high)}.det .lv-l{color:var(--low)}
 @media(max-width:760px){
+ .wrap{padding:20px 12px 72px}
+ .top{gap:8px}
+ .meta{text-align:left}
+ nav{flex-wrap:nowrap;overflow-x:auto;margin:12px -12px 0;padding:10px 12px;background:rgba(244,246,248,.96);scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap}
+ .kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .filters input[type=search]{flex:1 1 100%;max-width:none}
+ .fstat{margin-left:0;width:100%}
+ .srcbar{margin-top:14px}
+ section{scroll-margin-top:62px}
  .row{grid-template-columns:1fr auto auto;grid-template-areas:"nm val badge" "sp1 sp1 sp2";column-gap:8px;row-gap:8px}
  .row .nm{grid-area:nm}.row .val{grid-area:val}.row .badge{grid-area:badge;justify-self:end}
  .row svg.bar{grid-area:sp1;justify-self:start}
@@ -93,6 +114,7 @@ h2 .h{font-size:.75rem;color:var(--mute);font-weight:400}
  .alert{grid-template-columns:8px 1fr}
  .alert .v{grid-column:2;justify-self:start}
 }
+@media(max-width:420px){.kpi{grid-template-columns:1fr}}
 svg{display:block}
 svg.bar{width:132px;height:30px;max-width:100%}
 svg.spk{width:74px;height:30px;max-width:100%}
@@ -134,6 +156,32 @@ details.raw summary{cursor:pointer;padding:12px 16px;font-size:.75rem;color:var(
 .srcbar div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
  font-size:.75rem;color:var(--mute);line-height:1.5}
 .srcbar b{color:var(--ink);font-size:.75rem;display:block;margin-bottom:2px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.kpi-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+ padding:14px 16px;color:inherit;text-decoration:none;box-shadow:var(--shadow);
+ transition:transform .2s,border-color .2s,box-shadow .2s}
+.kpi-card:hover{transform:translateY(-1px);border-color:#cbd5df;box-shadow:var(--shadow-hover)}
+.kpi-label{font-size:.75rem;color:var(--mute);font-weight:600;letter-spacing:.02em}
+.kpi-value{font-size:1.3rem;font-weight:650;line-height:1.25;margin:6px 0 3px;letter-spacing:-.02em;
+ font-variant-numeric:tabular-nums;color:var(--ink)}
+.kpi-sub{font-size:.75rem;color:var(--mute);line-height:1.4}
+.kpi-card.warn .kpi-value{color:var(--high)}
+.kpi-card.low .kpi-value{color:var(--low)}
+.kpi-card.ok .kpi-value{color:var(--ok)}
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+.filters input[type=search]{flex:1 1 220px;min-width:0;max-width:360px;padding:8px 12px;border:1px solid var(--line);
+ border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:.8rem}
+.filters input[type=search]::placeholder{color:var(--soft)}
+.filters input[type=search]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--mute);cursor:pointer;user-select:none}
+.chk input{accent-color:var(--accent);width:14px;height:14px}
+.btn-mini{font:inherit;font-size:.75rem;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:8px;
+ padding:6px 10px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.btn-mini:hover{border-color:#bfcbd6;box-shadow:0 2px 8px rgba(17,24,39,.05)}
+.fstat{font-size:.75rem;color:var(--mute);margin-left:auto}
+.empty{padding:24px 16px;text-align:center;color:var(--mute);font-size:.75rem}
+.card{min-width:0}
+.row .nm,.alert .t,.hitem,.tl li span{overflow-wrap:anywhere}
 .sec-t{display:flex;align-items:baseline;gap:8px;margin:24px 0 8px;flex-wrap:wrap}
 .sec-t h3{margin:0;font-size:.875rem;font-weight:600}
 .sec-t span{font-size:.75rem;color:var(--mute)}
@@ -152,6 +200,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.
 .skip{position:absolute;left:-9999px;top:0;z-index:20;padding:8px 16px;border-radius:8px;background:var(--accent);color:#fff;font-size:.75rem;text-decoration:none}
 .skip:focus{left:16px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{
+ body{background:#fff;font-size:10.5pt}
+ .wrap{max-width:none;padding:0}
+ nav,.skip,.srcbar{display:none!important}
+ .card,.kpi-card,.qcard{box-shadow:none;break-inside:avoid}
+ details{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
 </style></head><body><a class="skip" href="#main">跳到主要内容</a><div class="wrap">
 <div class="top">
   <div>
@@ -166,6 +222,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.
 </nav>
 
 <main id="main">
+<div class="kpi" id="kpi" aria-label="关键摘要"></div>
 <div class="srcbar">
   <div><b>医疗记录 · 这样来的</b>每次测的血压血糖、医院化验单、开药与结算、住院手术 —— 手工录入或单据识别入库，一条一条对得上单子。</div>
   <div><b>设备数据 · 这样来的</b>华为手表与手机自动同步：睡眠、静息心率、血氧、压力、步数 —— 导出包全量入库，只作趋势参考，不当诊断依据。</div>
@@ -191,11 +248,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.
 
 <section id="s2">
   <h2>体征 <span class="h">按系统分组；每行左边是值，中间那条是参考区间，指针落在哪就是哪</span></h2>
+  <div class="filters" role="search" aria-label="筛选体征指标">
+    <input id="vq" type="search" placeholder="筛选指标，例如 血压、LDL-C、睡眠" aria-label="筛选体征指标">
+    <label class="chk"><input id="vbad" type="checkbox"> 只看需留意</label>
+    <span class="fstat" id="vstat" aria-live="polite"></span>
+  </div>
   <div id="vitals"></div>
 </section>
 
 <section id="s3">
   <h2>化验 <span class="h">一次报告一行，点开看该次全部项目</span></h2>
+  <div class="filters" role="search" aria-label="筛选化验项目">
+    <input id="lq" type="search" placeholder="筛选化验项目，例如 血糖、LDL-C" aria-label="筛选化验项目">
+    <label class="chk"><input id="lbad" type="checkbox"> 只看需留意</label>
+    <button type="button" class="btn-mini" id="lall" aria-pressed="false">展开全部</button>
+    <span class="fstat" id="lstat" aria-live="polite"></span>
+  </div>
   <div class="card lab" id="lab"></div>
 </section>
 
@@ -240,10 +308,34 @@ $('#pat').innerHTML = `<div class="name">${esc(P.name)}</div>
   `<div class="meds"><b style="color:#39424c">长期用药</b><br>` +
   P.meds.map(m=>`${esc(m.time)}　<b style="color:#1c2329;font-weight:600">${esc(m.name)}</b> ${esc(m.dose)}`).join('<br>') + `</div>`;
 
-/* ---------- 需要留意 ---------- */
+/* ---------- 关键摘要 ---------- */
 const AL = D.alerts;
-$('#alerts').innerHTML = `<div class="hd" style="padding:16px;border-bottom:1px solid #eef1f4;display:flex;justify-content:space-between">
-   <b style="font-size:.875rem">需要跟医生说的</b><span style="font-size:.75rem;color:#b4531f">${AL.length} 项</span></div>` +
+const highN = AL.filter(a=>a.lv==='high').length;
+const lowN = AL.filter(a=>a.lv==='low').length;
+const lastLabBad = lastLab && lastLab.items ? lastLab.items.filter(i=>i.lv==='high'||i.lv==='low').length : 0;
+const remNext = (D.reminders||[]).map(r=>r.next).filter(Boolean).sort()[0] || '';
+const remCount = (D.reminders||[]).length;
+const kpiTone = AL.length ? (highN ? 'warn' : 'low') : 'ok';
+$('#kpi').innerHTML = [
+  {href:'#s1', label:'需要留意', value: AL.length ? `${AL.length} 项` : '0 项',
+   sub: AL.length ? `${highN} 项偏高 · ${lowN} 项偏低` : '均在参考区间', tone:kpiTone},
+  {href:'#s1', label:'长期管理', value: `${P.conditions.length} 病 · ${P.meds.length} 药`,
+   sub: P.conditions.length || P.meds.length ? '按身体系统归档' : '暂无慢病与长期用药', tone:'neutral'},
+  {href:'#s3', label:'最近化验', value: lastLab ? lastLab.d : '暂无',
+   sub: lastLab ? `${lastLab.n} 项${lastLabBad ? ` · ${lastLabBad} 项需留意` : ' · 全部在区间'}` : '还没有化验记录',
+   tone: lastLabBad ? 'warn' : 'ok'},
+  {href:'#s2b', label:'复查提醒', value: remCount ? `${remCount} 项计划` : '暂无计划',
+   sub: remNext ? `下次 ${remNext}` : '来自档案卡', tone: remNext ? 'low' : 'neutral'}
+].map(k=>`<a class="kpi-card ${k.tone}" href="${k.href}">
+  <div class="kpi-label">${esc(k.label)}</div>
+  <div class="kpi-value">${esc(k.value)}</div>
+  <div class="kpi-sub">${esc(k.sub)}</div>
+</a>`).join('');
+
+/* ---------- 需要留意 ---------- */
+$('#alerts').innerHTML = `<div class="alert-hd">
+   <div><b>需要跟医生说的</b><div class="alert-sub">按参考区间与个人目标筛出，仅作就诊沟通提示</div></div>
+   <span class="alert-count ${AL.length ? '' : 'ok'}">${AL.length} 项</span></div>` +
   (AL.length ? AL.map(a=>`<div class="alert"><span class="dot ${a.lv}"></span>
     <div class="t"><b>${esc(a.n)}</b><span class="pill ${a.grp==='睡眠与呼吸'||a.grp==='活动量'||a.grp==='心率与恢复'?'dev':'med'}">${esc(a.grp)}</span>　<span style="color:#6b7480;font-size:.75rem">${esc(a.ref)}</span>
       ${a.why?`<div class="w">${esc(a.why)}</div>`:''}</div>
@@ -298,7 +390,10 @@ function spark(r){
   const Y=t=>pt+(H-pt-pb)*(1-(t-lo)/(hi-lo));
   const d = se.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
   const col = r.lv==='high'?'#b4531f':r.lv==='low'?'#2f6ea8':'#5d7d72';
+  const baseY = (H-pb+1).toFixed(1);
+  const area = `${d} L${X(se.length-1).toFixed(1)},${baseY} L${X(0).toFixed(1)},${baseY} Z`;
   return `<svg class="spk" viewBox="0 0 ${W} ${H}">
+    <path d="${area}" fill="${col}" fill-opacity=".1"/>
     <path d="${d}" fill="none" stroke="${col}" stroke-width="1.4" stroke-opacity=".75"/>
     <circle cx="${X(se.length-1).toFixed(1)}" cy="${Y(se[se.length-1].v).toFixed(1)}" r="2.2" fill="${col}"/>
     <text x="0" y="${H-1}" font-size="8" fill="#6b7480">${esc(se[0].d.slice(5))}</text>
@@ -307,9 +402,8 @@ function spark(r){
 }
 
 /* ---------- 体征 ---------- */
-function grpCard(g){
-  const gi = D.systems.indexOf(g);
-  const rows = g.rows.map((r,ri)=>{
+function grpCard(g, gi, onlyRows){
+  const rows = (onlyRows || g.rows).map((r,ri)=>{
     const id = 'd'+gi+'_'+ri;
     const detail = `<div class="det" id="${id}">
       <div class="bar2">${esc(r.ref||'')}${r.why?'　·　'+esc(r.why):''}　·　最近 ${esc(r.d||'')}</div>
@@ -331,11 +425,30 @@ function grpCard(g){
 }
 const SRCT = {医疗:['医疗记录','自己测的、医院化验与开药 —— 每条能对到单子'],
               设备:['设备监测','华为手表与手机同步 —— 只看趋势，不当诊断']};
-$('#vitals').innerHTML = ['医疗','设备'].map(s=>{
-  const gs = D.systems.filter(g=>(g.src||'医疗')===s);
-  if(!gs.length) return '';
-  return `<div class="sec-t"><h3>${SRCT[s][0]}</h3><span>${SRCT[s][1]}</span></div>` + gs.map(grpCard).join('');
-}).join('');
+function renderVitals(kw='', onlyBad=false){
+  const k = kw.trim().toLowerCase();
+  let shown = 0;
+  const out = ['医疗','设备'].map(s=>{
+    const parts = D.systems.map((g,gi)=>({g,gi})).filter(({g})=>(g.src||'医疗')===s).map(({g,gi})=>{
+      const rows = (g.rows||[]).filter(r=>{
+        if(onlyBad && r.lv!=='high' && r.lv!=='low') return false;
+        if(!k) return true;
+        return [r.n,r.k,r.u,g.t,g.note].join(' ').toLowerCase().includes(k);
+      });
+      if(!rows.length) return '';
+      shown += rows.length;
+      return grpCard(g, gi, rows);
+    }).join('');
+    if(!parts) return '';
+    return `<div class="sec-t"><h3>${SRCT[s][0]}</h3><span>${SRCT[s][1]}</span></div>` + parts;
+  }).join('');
+  $('#vitals').innerHTML = out || `<div class="card empty">${D.systems.length ? `没有匹配的体征指标${k ? `：${esc(kw)}` : ''}` : '没有体征记录'}</div>`;
+  $('#vstat').textContent = (k || onlyBad) ? `筛出 ${shown} 项` : '';
+}
+const vq = $('#vq'), vbad = $('#vbad');
+vq.oninput = () => renderVitals(vq.value, vbad.checked);
+vbad.onchange = () => renderVitals(vq.value, vbad.checked);
+renderVitals();
 
 /* ---------- 病历：住院手术 / 复查提醒 / 影像病理 ---------- */
 $('#hosp').innerHTML = (D.hosp||[]).map(h=>`<div class="hitem"><span class="d">${esc(h.d)}</span>
@@ -352,19 +465,43 @@ $('#img').innerHTML = (D.imaging||[]).map(x=>`<div class="hitem"><span class="d"
   <div><b>病理 ${esc(x.no||'')} · ${esc(x.site||'')}</b><div class="n">${esc(x.concl||'')}</div></div></div>`).join('');
 
 /* ---------- 化验 ---------- */
-$('#lab').innerHTML = D.labs.slice().reverse().map((L,ix)=>{
-  const bad = L.items.filter(i=>i.lv==='high'||i.lv==='low');
-  return `<details class="rp"><summary>
-    <span class="d">${esc(L.d)}</span>
-    <span class="s">${L.n} 项${bad.length?`　<span style="color:#b4531f">${bad.length} 项需留意</span>`:'　全部在区间'}</span>
-    <span class="x">${ix===0?'最近一次':''}</span></summary>
-    <div class="pad"><table><thead><tr><th>项目</th><th>结果</th><th class="n">参考区间</th><th class="n" style="text-align:center">判定</th></tr></thead><tbody>
-    ${L.items.map(i=>`<tr><td>${esc(i.item)}${i.abbr?`<span style="color:#6b7480;font-size:.75rem"> ${esc(i.abbr)}</span>`:''}</td>
-      <td class="${i.lv==='high'?'lv-h':i.lv==='low'?'lv-l':''}">${esc(i.res)}<span style="color:#6b7480;font-size:.75rem"> ${esc(i.unit)}</span></td>
-      <td class="n" style="color:#6b7480">${esc(i.ref)}</td>
-      <td style="text-align:center;color:${i.lv==='high'?'#b4531f':i.lv==='low'?'#2f6ea8':'#6b7480'}">${i.lv==='high'?'偏高':i.lv==='low'?'偏低':(i.lv==='ok'?'正常':'—')}</td></tr>`).join('')}
-    </tbody></table></div></details>`;
-}).join('') || '<div style="padding:16px;color:#6b7480">没有化验记录</div>';
+let labAll = false;
+function renderLabs(kw='', onlyBad=false){
+  const k = kw.trim().toLowerCase();
+  let nLabs = 0, nItems = 0;
+  const html = D.labs.slice().reverse().map((L,ix)=>{
+    const items = (L.items||[]).filter(i=>{
+      if(onlyBad && i.lv!=='high' && i.lv!=='low') return false;
+      if(!k) return true;
+      return [i.item,i.abbr,i.ref].join(' ').toLowerCase().includes(k);
+    });
+    if(!items.length) return '';
+    nLabs++; nItems += items.length;
+    const bad = items.filter(i=>i.lv==='high'||i.lv==='low');
+    return `<details class="rp"${labAll?' open':''}><summary>
+      <span class="d">${esc(L.d)}</span>
+      <span class="s">${items.length} 项${bad.length?`　<span style="color:#b4531f">${bad.length} 项需留意</span>`:'　全部在区间'}</span>
+      <span class="x">${ix===0?'最近一次':''}</span></summary>
+      <div class="pad"><table><thead><tr><th>项目</th><th>结果</th><th class="n">参考区间</th><th class="n" style="text-align:center">判定</th></tr></thead><tbody>
+      ${items.map(i=>`<tr><td>${esc(i.item)}${i.abbr?`<span style="color:#6b7480;font-size:.75rem"> ${esc(i.abbr)}</span>`:''}</td>
+        <td class="${i.lv==='high'?'lv-h':i.lv==='low'?'lv-l':''}">${esc(i.res)}<span style="color:#6b7480;font-size:.75rem"> ${esc(i.unit)}</span></td>
+        <td class="n" style="color:#6b7480">${esc(i.ref)}</td>
+        <td style="text-align:center;color:${i.lv==='high'?'#b4531f':i.lv==='low'?'#2f6ea8':'#6b7480'}">${i.lv==='high'?'偏高':i.lv==='low'?'偏低':(i.lv==='ok'?'正常':'—')}</td></tr>`).join('')}
+      </tbody></table></div></details>`;
+  }).join('');
+  $('#lab').innerHTML = html || `<div class="empty">${D.labs.length ? `没有匹配的化验项目${k ? `：${esc(kw)}` : ''}` : '没有化验记录'}</div>`;
+  $('#lstat').textContent = (k || onlyBad) ? `筛出 ${nLabs} 次 / ${nItems} 项` : '';
+}
+const lq = $('#lq'), lbad = $('#lbad'), lall = $('#lall');
+lq.oninput = () => renderLabs(lq.value, lbad.checked);
+lbad.onchange = () => renderLabs(lq.value, lbad.checked);
+lall.onclick = () => {
+  labAll = !labAll;
+  lall.textContent = labAll ? '收起全部' : '展开全部';
+  lall.setAttribute('aria-pressed', String(labAll));
+  document.querySelectorAll('#lab details').forEach(d=>{ d.open = labAll; });
+};
+renderLabs();
 
 /* ---------- 时间线 ---------- */
 const ev = [];
