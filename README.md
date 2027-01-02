@@ -46,9 +46,10 @@
 
 | 内容 | 说明 | 入口 |
 | --- | --- | --- |
-| v1.1.1 技能包 | 装进智能体的技能目录即可用 | [Releases](https://github.com/kele551/health-db-skill/releases/latest) |
+| 技能本体 | 仓库 `skill/` 目录，装进智能体的技能目录即可用 | 看下方[使用](#使用) |
 | 安装脚本 | `python install.py` 按提示建库 | 仓库内 `install.py` |
 | 看板演示 | 不装也能先看长什么样 | [demo.html](https://kele551.github.io/health-db-skill/demo.html) |
+| 升级清单 | 程序/技能自查版本 | [version.json](https://github.com/kele551/health-db-skill/releases/latest/download/version.json) |
 
 ## 它是做什么的
 
